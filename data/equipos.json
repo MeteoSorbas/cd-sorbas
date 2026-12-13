@@ -1,7 +1,7 @@
 {
   "club": "C.D. SORBAS",
   "escudo": "https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png",
-  "ultima_actualizacion": "13/12/2026 15:42",
+  "ultima_actualizacion": "13/12/2026 17:00",
   "estado_campo": "Sincronizado con RFAF (Temporada 2026-2027)",
   "equipos": [
     {
@@ -47,7 +47,7 @@
       "competicion": "2ª Andaluza Cadete FS. Primera Fase (Almería) · Grupo Dos",
       "posicion": "3º",
       "puntos": 18,
-      "resumen_clasificacion": "PJ: 3 | G: 3 · E: 0 · P: 0",
+      "resumen_clasificacion": "PJ: 4 | G: 4 · E: 0 · P: 0",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=2886066&codgrupo=50519186",
       "ultimo_partido": {
         "rival": "Sin partido reciente",
