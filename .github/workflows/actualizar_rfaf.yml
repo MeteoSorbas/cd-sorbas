@@ -2,7 +2,7 @@ name: Actualizar datos RFAF CD Sorbas
 
 on:
   schedule:
-    # Se ejecuta cada 30 minutos (minuto 0 y minuto 30 de cada hora)
+    # Se ejecuta automáticamente cada 30 minutos
     - cron: '*/30 * * * *'
   workflow_dispatch: # Permite ejecutarlo manualmente con un botón
 
@@ -32,4 +32,6 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "Bot CD Sorbas"
           git add data/equipos.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización automática RFAF" && git push)
+          git commit -m "Actualización automática RFAF" || exit 0
+          git pull --rebase origin main
+          git push origin main
