@@ -1,40 +1,5 @@
 {
-  "ultima_actualizacion": "13/12/2026",
-  "estado_campo": "Municipal de Sorbas - Césped óptimo",
-  "equipos": [
-    {
-      "categoria": "Primer Equipo (Senior)",
-      "competicion": "Segunda Andaluza Almería",
-      "posicion": "3º",
-      "puntos": 28,
-      "ultimo_partido": {
-        "rival": "CD Vera",
-        "resultado": "2 - 1",
-        "local": true
-      },
-      "proximo_partido": {
-        "rival": "UD Carboneras",
-        "fecha": "13/12/2026",
-        "hora": "17:00",
-        "lugar": "Municipal de Carboneras"
-      }
-    },
-    {
-      "categoria": "Juvenil",
-      "competicion": "Tercera Andaluza Juvenil",
-      "posicion": "5º",
-      "puntos": 19,
-      "ultimo_partido": {
-        "rival": "Huércal-Overa CF",
-        "resultado": "1 - 1",
-        "local": false
-      },
-      "proximo_partido": {
-        "rival": "Poli Ejido",
-        "fecha": "19/12/2026",
-        "hora": "16:30",
-        "lugar": "Municipal de Sorbas"
-      }
-    }
-  ]
+  "ultima_actualizacion": "13/12/2026 12:51",
+  "estado_campo": "Sincronizado con RFAF (Club 2770)",
+  "equipos": []
 }
