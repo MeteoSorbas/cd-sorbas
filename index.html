@@ -3,27 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de Datos - CD Sorbas</title>
+  <title>Panel de Datos - C.D. Sorbas</title>
   <style>
-    :root { --rojo: #c8102e; --fondo: #f4f6f8; --blanco: #ffffff; --texto: #1e293b; }
-    body { font-family: system-ui, sans-serif; background: var(--fondo); color: var(--texto); margin: 0; }
-    header { background: var(--rojo); color: var(--blanco); padding: 1.5rem 2rem; }
-    header h1 { margin: 0 0 0.3rem 0; font-size: 1.6rem; }
-    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; padding: 2rem; max-width: 1100px; margin: auto; }
-    .card { background: var(--blanco); border-radius: 10px; padding: 1.25rem; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-top: 4px solid var(--rojo); }
-    .card-header { display: flex; justify-content: space-between; align-items: center; }
-    .card-header h2 { margin: 0; font-size: 1.2rem; }
-    .badge { background: #fee2e2; color: var(--rojo); font-weight: bold; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.9rem; }
-    .competicion { color: #64748b; font-size: 0.85rem; margin: 0.3rem 0 1rem 0; }
-    .bloque { background: #f8fafc; padding: 0.75rem; border-radius: 6px; margin-top: 0.75rem; font-size: 0.95rem; }
-    .marcador { font-weight: bold; color: var(--rojo); }
+    :root {
+      --amarillo: #facc15;
+      --negro: #111827;
+      --fondo: #f3f4f6;
+      --blanco: #ffffff;
+      --texto: #1f2937;
+    }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--fondo); color: var(--texto); margin: 0; }
+    header {
+      background: var(--negro);
+      color: var(--blanco);
+      padding: 1.25rem 2rem;
+      border-bottom: 5px solid var(--amarillo);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    header img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 50%; padding: 4px; }
+    header h1 { margin: 0 0 0.25rem 0; font-size: 1.6rem; color: var(--amarillo); }
+    header p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; padding: 2rem; max-width: 1200px; margin: auto; }
+    .card {
+      background: var(--blanco);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-top: 5px solid var(--amarillo);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .card-header h2 { margin: 0; font-size: 1.05rem; color: var(--negro); }
+    .badge { background: var(--negro); color: var(--amarillo); font-weight: bold; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.85rem; white-space: nowrap; }
+    .competicion { color: #6b7280; font-size: 0.85rem; margin: 0.3rem 0 0.8rem 0; }
+    .bloque { background: #f9fafb; padding: 0.75rem; border-radius: 6px; margin-top: 0.65rem; font-size: 0.9rem; border-left: 3px solid #d1d5db; }
+    .marcador { font-weight: bold; color: var(--negro); background: var(--amarillo); padding: 1px 6px; border-radius: 4px; }
+    .link-rfaf { display: inline-block; margin-top: 0.9rem; font-size: 0.85rem; color: var(--negro); font-weight: 600; text-decoration: none; }
+    .link-rfaf:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <header>
-    <h1>CD Sorbas — Centro de Datos</h1>
-    <p id="info-general">Cargando datos del club...</p>
+    <img id="escudo-club" src="https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png" alt="Escudo CD Sorbas">
+    <div>
+      <h1>C.D. SORBAS — Centro de Datos</h1>
+      <p id="info-general">Cargando información de los equipos...</p>
+    </div>
   </header>
 
   <main>
@@ -32,34 +61,39 @@
 
   <script>
     async function cargarDatos() {
-      const res = await fetch('./data/equipos.json');
+      const res = await fetch('./data/equipos.json?t=' + Date.now());
       const datos = await res.json();
 
       document.getElementById('info-general').textContent =
-        `Actualizado: ${datos.ultima_actualizacion} | ${datos.estado_campo}`;
+        `Última actualización: ${datos.ultima_actualizacion} | ${datos.estado_campo}`;
 
       const contenedor = document.getElementById('grid-equipos');
+      contenedor.innerHTML = '';
+
       datos.equipos.forEach(eq => {
         const partidoAnterior = eq.ultimo_partido.local
-          ? `CD Sorbas vs ${eq.ultimo_partido.rival}`
-          : `${eq.ultimo_partido.rival} vs CD Sorbas`;
+          ? `C.D. Sorbas vs ${eq.ultimo_partido.rival}`
+          : `${eq.ultimo_partido.rival} vs C.D. Sorbas`;
 
         contenedor.innerHTML += `
           <article class="card">
-            <div class="card-header">
-              <h2>${eq.categoria}</h2>
-              <span class="badge">${eq.posicion} (${eq.puntos} pts)</span>
+            <div>
+              <div class="card-header">
+                <h2>${eq.categoria}</h2>
+                <span class="badge">${eq.posicion} · ${eq.puntos} pts</span>
+              </div>
+              <p class="competicion">${eq.competicion}</p>
+              <div class="bloque">
+                <strong>Último resultado:</strong><br>
+                ${partidoAnterior} <span class="marcador">${eq.ultimo_partido.resultado}</span>
+              </div>
+              <div class="bloque">
+                <strong>Próximo encuentro:</strong><br>
+                vs ${eq.proximo_partido.rival}<br>
+                <small>${eq.proximo_partido.fecha} · ${eq.proximo_partido.hora}</small>
+              </div>
             </div>
-            <p class="competicion">${eq.competicion}</p>
-            <div class="bloque">
-              <strong>Último resultado:</strong><br>
-              ${partidoAnterior} → <span class="marcador">${eq.ultimo_partido.resultado}</span>
-            </div>
-            <div class="bloque">
-              <strong>Próxima jornada:</strong><br>
-              vs ${eq.proximo_partido.rival}<br>
-              <small>${eq.proximo_partido.fecha} · ${eq.proximo_partido.hora} (${eq.proximo_partido.lugar})</small>
-            </div>
+            <a class="link-rfaf" href="${eq.url_rfaf}" target="_blank">Ver ficha oficial en RFAF →</a>
           </article>
         `;
       });
