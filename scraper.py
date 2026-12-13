@@ -1,6 +1,7 @@
 import json
 import re
 import urllib.request
+import urllib.parse
 import http.cookiejar
 from urllib.parse import urljoin
 from datetime import datetime
@@ -28,8 +29,20 @@ opener.addheaders = [
 ]
 
 def obtener_soup(url):
-    with opener.open(url, timeout=25) as response:
-        html = response.read().decode("iso-8859-15", errors="ignore")
+    # Intento 1: Conexión directa a RFAF
+    try:
+        with opener.open(url, timeout=15) as response:
+            html = response.read().decode("iso-8859-15", errors="ignore")
+            if "SORBAS" in html.upper() or "COMPETICI" in html.upper():
+                return BeautifulSoup(html, "html.parser")
+    except Exception:
+        pass
+
+    # Intento 2: Respaldo por proxy web si RFAF bloquea la IP de GitHub
+    proxy_url = "https://api.allorigins.win/raw?url=" + urllib.parse.quote(url, safe="")
+    req = urllib.request.Request(proxy_url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=25) as response:
+        html = response.read().decode("utf-8", errors="ignore")
         return BeautifulSoup(html, "html.parser")
 
 def extraer_partidos_grupo(url_grupo):
@@ -46,7 +59,7 @@ def extraer_partidos_grupo(url_grupo):
             if len(celdas) < 3:
                 continue
 
-            # Buscar marcador tipo "4 - 2"
+            # Buscar marcador numérico tipo "4 - 2"
             idx_marcador = -1
             for i, c in enumerate(celdas):
                 if re.match(r"^\d+\s*-\s*\d+$", c):
@@ -101,8 +114,6 @@ def leer_datos_equipo(eq):
         primera_tabla = soup_comp.find("table")
         if primera_tabla:
             filas = primera_tabla.find_all("tr")
-            # La fila 0 es la cabecera (Competición, Categoría, Grupo, Puntos, Posición, Ficha)
-            # La fila 1 tiene los datos actuales
             for fila in filas[1:]:
                 tds = fila.find_all("td")
                 if len(tds) >= 5:
@@ -114,7 +125,6 @@ def leer_datos_equipo(eq):
                     puntos = int(pts_txt) if pts_txt.isdigit() else "-"
                     posicion = f"{pos_txt}º" if pos_txt.isdigit() else "-"
 
-                    # Extraer enlace directo al grupo (NFG_VisCompeticiones_Grupo)
                     if len(tds) >= 6:
                         enlace_grupo = tds[5].find("a", href=True)
                         if enlace_grupo:
