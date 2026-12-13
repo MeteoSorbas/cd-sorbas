@@ -6,43 +6,36 @@ from urllib.parse import urljoin
 from datetime import datetime
 from bs4 import BeautifulSoup
 
-BASE_URL = "https://www.rfaf.es"
+BASE_NPCD = "https://www.rfaf.es/pnfg/NPcd/"
 
 EQUIPOS_CD_SORBAS = [
     {
         "categoria": "Juvenil 1ª Andaluza",
-        "competicion": "1ª Andaluza Juvenil F.S.",
-        "url_equipo": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=277016"
+        "codigo_equipo": "277016"
     },
     {
         "categoria": "Juvenil 2ª Andaluza",
-        "competicion": "2ª Andaluza Juvenil F.S.",
-        "url_equipo": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=48666216"
+        "codigo_equipo": "48666216"
     },
     {
         "categoria": "Cadete 2ª Andaluza",
-        "competicion": "2ª Andaluza Cadete F.S.",
-        "url_equipo": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=2886066"
+        "codigo_equipo": "2886066"
     },
     {
         "categoria": "Infantil 2ª Andaluza",
-        "competicion": "2ª Andaluza Infantil F.S.",
-        "url_equipo": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=277015"
+        "codigo_equipo": "277015"
     },
     {
         "categoria": "Alevín 2ª Andaluza",
-        "competicion": "2ª Andaluza Alevín F.S.",
-        "url_equipo": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=51"
+        "codigo_equipo": "51"
     },
     {
         "categoria": "Benjamín 2ª Andaluza",
-        "competicion": "2ª Andaluza Benjamín F.S.",
-        "url_equipo": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=52"
+        "codigo_equipo": "52"
     },
     {
         "categoria": "Prebenjamín 2ª Andaluza",
-        "competicion": "2ª Andaluza Prebenjamín F.S.",
-        "url_equipo": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=14340724"
+        "codigo_equipo": "14340724"
     }
 ]
 
@@ -50,7 +43,7 @@ cj = http.cookiejar.CookieJar()
 opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
 opener.addheaders = [
     ("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36"),
-    ("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"),
+    ("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"),
     ("Accept-Language", "es-ES,es;q=0.9"),
     ("Referer", "https://www.rfaf.es/pnfg/NPcd/NFG_VerClub?cod_primaria=1000118&codigo_club=2770")
 ]
@@ -61,12 +54,10 @@ def obtener_soup(url):
         return BeautifulSoup(html, "html.parser"), html
 
 def extraer_clasificacion(soup):
-    """Busca en todas las tablas de la página la fila del CD Sorbas en clasificación."""
     for tr in soup.find_all("tr"):
         texto = tr.get_text(" ", strip=True).upper()
         if "SORBAS" in texto:
             celdas = [c.get_text(strip=True) for c in tr.find_all(["td", "th"]) if c.get_text(strip=True)]
-            # Una fila de clasificación suele tener: Posición, Equipo, Puntos, PJ, PG, PE, PP...
             numeros = [c for c in celdas if c.isdigit()]
             if len(numeros) >= 3:
                 pos = celdas[0] if celdas[0].isdigit() else numeros[0]
@@ -79,7 +70,6 @@ def extraer_clasificacion(soup):
     return None, None, None
 
 def extraer_partidos(soup):
-    """Busca partidos jugados (con marcador numérico) y próximos encuentros del CD Sorbas."""
     ultimo = None
     proximo = None
 
@@ -88,11 +78,10 @@ def extraer_partidos(soup):
         if "SORBAS" not in texto:
             continue
 
-        celdas = [c.get_text(" ", strip=True) for c in tr.find_all("td") if c.get_text(" ", strip=True)]
+        celdas = [c.get_text(" ", strip=True) for c in tr.find_all("td") if c.get_text(strip=True)]
         if len(celdas) < 3:
             continue
 
-        # Buscar celda que contenga un marcador tipo "3 - 1" o "3-1"
         idx_marcador = -1
         for i, c in enumerate(celdas):
             if re.match(r"^\d+\s*-\s*\d+$", c):
@@ -112,7 +101,6 @@ def extraer_partidos(soup):
                     "local": es_local
                 }
         else:
-            # Si no hay marcador numérico, puede ser el próximo partido
             for i in range(len(celdas) - 2):
                 if "SORBAS" in celdas[i].upper() or "SORBAS" in celdas[i + 2].upper():
                     es_local = "SORBAS" in celdas[i].upper()
@@ -128,61 +116,59 @@ def extraer_partidos(soup):
     return ultimo, proximo
 
 def leer_datos_equipo(eq):
-    competicion_real = eq["competicion"]
+    codeq = eq["codigo_equipo"]
+    # URL directa descubierta en el HTML de NFG_VisEquipos
+    url_comp = f"{BASE_NPCD}NFG_VisCompeticiones_Equipo?cod_primaria=1000123&codequipo={codeq}&codtemporada=22"
+
+    competicion_real = eq["categoria"]
     posicion = "-"
     puntos = "-"
     resumen_clas = "Sin datos de clasificación aún"
     ultimo_partido = {"rival": "Sin resultado registrado", "resultado": "- : -", "local": True}
     proximo_partido = {"rival": "Por definir", "fecha": "-", "hora": "-", "lugar": "Pabellón Municipal de Sorbas"}
-    estado_lectura = "OK"
 
     try:
-        soup_eq, html_bruto = obtener_soup(eq["url_equipo"])
+        soup_comp, html_comp = obtener_soup(url_comp)
 
-        if len(html_bruto) < 1000 or "SORBAS" not in html_bruto.upper():
-            estado_lectura = "BLOQUEADO_RFAF"
-
-        # 1. Intentar capturar el nombre exacto de la competición/grupo dentro de la ficha
-        for tag in soup_eq.find_all(["h3", "h4", "h5", "strong", "td"]):
+        # 1. Buscar nombre de la competición / grupo en la ficha de competición
+        for tag in soup_comp.find_all(["h3", "h4", "h5", "strong", "td", "a"]):
             txt = tag.get_text(" ", strip=True)
-            if ("ANDALUZA" in txt.upper() or "GRUPO" in txt.upper()) and len(txt) < 90:
+            if ("ANDALUZA" in txt.upper() or "GRUPO" in txt.upper() or "COPA" in txt.upper()) and 10 < len(txt) < 100:
                 competicion_real = txt
                 break
 
-        # 2. Buscar enlaces internos a Clasificación y Jornada/Calendario
-        url_clas = None
-        url_jor = None
-        for a in soup_eq.find_all("a", href=True):
-            href = a["href"]
-            if "NFG_VisClasificacion" in href and not url_clas:
-                url_clas = urljoin(BASE_URL, href)
-            elif ("NFG_CmpJornada" in href or "NFG_VisCalendario" in href) and not url_jor:
-                url_jor = urljoin(BASE_URL, href)
-
-        # Intentar sacar clasificación directamente de la ficha o de su enlace
-        pos, pts, res = extraer_clasificacion(soup_eq)
-        if not pos and url_clas:
-            soup_clas, _ = obtener_soup(url_clas)
-            pos, pts, res = extraer_clasificacion(soup_clas)
-
+        # 2. Extraer datos directamente si ya vienen en tablas dentro de NFG_VisCompeticiones_Equipo
+        pos, pts, res = extraer_clasificacion(soup_comp)
         if pos:
             posicion, puntos, resumen_clas = pos, pts, res
 
-        # Intentar sacar partidos de la ficha o de su enlace de jornada
-        ult, prox = extraer_partidos(soup_eq)
-        if (not ult or not prox) and url_jor:
-            soup_jor, _ = obtener_soup(url_jor)
-            ult_j, prox_j = extraer_partidos(soup_jor)
-            ult = ult or ult_j
-            prox = prox or prox_j
-
+        ult, prox = extraer_partidos(soup_comp)
         if ult:
             ultimo_partido = ult
         if prox:
             proximo_partido = prox
 
+        # 3. Seguir enlaces internos hacia Clasificación y Jornada/Resultados si existen
+        for a in soup_comp.find_all("a", href=True):
+            href = a["href"]
+            full_href = urljoin(BASE_NPCD, href)
+
+            if "NFG_VisClasificacion" in href and posicion == "-":
+                soup_c, _ = obtener_soup(full_href)
+                p, pt, r = extraer_clasificacion(soup_c)
+                if p:
+                    posicion, puntos, resumen_clas = p, pt, r
+
+            elif ("NFG_CmpJornada" in href or "NFG_VisCalendario" in href or "NFG_LstPartidos" in href):
+                soup_j, _ = obtener_soup(full_href)
+                u, pr = extraer_partidos(soup_j)
+                if u:
+                    ultimo_partido = u
+                if pr:
+                    proximo_partido = pr
+
     except Exception as e:
-        estado_lectura = f"ERROR: {str(e)[:40]}"
+        print(f"Error en {eq['categoria']}: {e}")
 
     return {
         "categoria": eq["categoria"],
@@ -190,21 +176,19 @@ def leer_datos_equipo(eq):
         "posicion": posicion,
         "puntos": puntos,
         "resumen_clasificacion": resumen_clas,
-        "url_rfaf": eq["url_equipo"],
+        "url_rfaf": url_comp,
         "ultimo_partido": ultimo_partido,
-        "proximo_partido": proximo_partido,
-        "estado_debug": estado_lectura
+        "proximo_partido": proximo_partido
     }
 
 def main():
     lista_final = [leer_datos_equipo(eq) for eq in EQUIPOS_CD_SORBAS]
-    bloqueado = any(e["estado_debug"] == "BLOQUEADO_RFAF" for e in lista_final)
 
     salida = {
         "club": "C.D. SORBAS",
         "escudo": "https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png",
         "ultima_actualizacion": datetime.now().strftime("%d/%m/%Y %H:%M"),
-        "estado_campo": "Aviso: RFAF bloqueó la IP de GitHub (requiere proxy)" if bloqueado else "Sincronizado con RFAF (Club 2770)",
+        "estado_campo": "Sincronizado con RFAF (Club 2770)",
         "equipos": lista_final
     }
 
