@@ -23,9 +23,9 @@
       gap: 1.2rem;
     }
     header img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 50%; padding: 4px; }
-    header h1 { margin: 0 0 0.25rem 0; font-size: 1.6rem; color: var(--amarillo); }
+    header h1 { margin: 0 0 0.25rem 0; font-size: 1.55rem; color: var(--amarillo); }
     header p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; padding: 2rem; max-width: 1200px; margin: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; padding: 2rem; max-width: 1200px; margin: auto; }
     .card {
       background: var(--blanco);
       border-radius: 10px;
@@ -37,21 +37,22 @@
       justify-content: space-between;
     }
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
-    .card-header h2 { margin: 0; font-size: 1.05rem; color: var(--negro); }
-    .badge { background: var(--negro); color: var(--amarillo); font-weight: bold; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.85rem; white-space: nowrap; }
-    .competicion { color: #6b7280; font-size: 0.85rem; margin: 0.3rem 0 0.8rem 0; }
-    .bloque { background: #f9fafb; padding: 0.75rem; border-radius: 6px; margin-top: 0.65rem; font-size: 0.9rem; border-left: 3px solid #d1d5db; }
-    .marcador { font-weight: bold; color: var(--negro); background: var(--amarillo); padding: 1px 6px; border-radius: 4px; }
-    .link-rfaf { display: inline-block; margin-top: 0.9rem; font-size: 0.85rem; color: var(--negro); font-weight: 600; text-decoration: none; }
+    .card-header h2 { margin: 0; font-size: 1.1rem; color: var(--negro); }
+    .badge { background: var(--negro); color: var(--amarillo); font-weight: bold; padding: 0.3rem 0.65rem; border-radius: 6px; font-size: 0.85rem; white-space: nowrap; }
+    .competicion { color: #374151; font-weight: 600; font-size: 0.85rem; margin: 0.35rem 0 0.2rem 0; }
+    .balance { color: #6b7280; font-size: 0.8rem; margin: 0 0 0.85rem 0; }
+    .bloque { background: #f9fafb; padding: 0.75rem; border-radius: 6px; margin-top: 0.6rem; font-size: 0.9rem; border-left: 3px solid var(--negro); }
+    .marcador { font-weight: bold; color: var(--negro); background: var(--amarillo); padding: 2px 7px; border-radius: 4px; display: inline-block; margin-left: 4px; }
+    .link-rfaf { display: inline-block; margin-top: 1rem; font-size: 0.85rem; color: var(--negro); font-weight: 700; text-decoration: none; }
     .link-rfaf:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <header>
-    <img id="escudo-club" src="https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png" alt="Escudo CD Sorbas">
+    <img src="https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png" alt="Escudo CD Sorbas">
     <div>
       <h1>C.D. SORBAS — Centro de Datos</h1>
-      <p id="info-general">Cargando información de los equipos...</p>
+      <p id="info-general">Cargando información oficial de la RFAF...</p>
     </div>
   </header>
 
@@ -82,18 +83,19 @@
                 <h2>${eq.categoria}</h2>
                 <span class="badge">${eq.posicion} · ${eq.puntos} pts</span>
               </div>
-              <p class="competicion">${eq.competicion}</p>
+              <p class="competicion">🏆 ${eq.competicion}</p>
+              <p class="balance">${eq.resumen_clasificacion || ''}</p>
               <div class="bloque">
                 <strong>Último resultado:</strong><br>
                 ${partidoAnterior} <span class="marcador">${eq.ultimo_partido.resultado}</span>
               </div>
               <div class="bloque">
-                <strong>Próximo encuentro:</strong><br>
+                <strong>Próximo partido:</strong><br>
                 vs ${eq.proximo_partido.rival}<br>
                 <small>${eq.proximo_partido.fecha} · ${eq.proximo_partido.hora}</small>
               </div>
             </div>
-            <a class="link-rfaf" href="${eq.url_rfaf}" target="_blank">Ver ficha oficial en RFAF →</a>
+            <a class="link-rfaf" href="${eq.url_rfaf}" target="_blank">Ver competición oficial en RFAF →</a>
           </article>
         `;
       });
