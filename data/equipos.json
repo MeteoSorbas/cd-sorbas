@@ -1,16 +1,16 @@
 {
   "club": "C.D. SORBAS",
   "escudo": "https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png",
-  "ultima_actualizacion": "13/12/2026 13:09",
+  "ultima_actualizacion": "13/12/2026 13:13",
   "estado_campo": "Sincronizado con RFAF (Club 2770)",
   "equipos": [
     {
       "categoria": "Juvenil 1ª Andaluza",
-      "competicion": "Categoría: 1ª ANDALUZA JUVENIL F.S.",
+      "competicion": "Juvenil 1ª Andaluza",
       "posicion": "-",
       "puntos": "-",
       "resumen_clasificacion": "Sin datos de clasificación aún",
-      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=277016",
+      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Equipo?cod_primaria=1000123&codequipo=277016&codtemporada=22",
       "ultimo_partido": {
         "rival": "Sin resultado registrado",
         "resultado": "- : -",
@@ -21,16 +21,15 @@
         "fecha": "-",
         "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
-      },
-      "estado_debug": "OK"
+      }
     },
     {
       "categoria": "Juvenil 2ª Andaluza",
-      "competicion": "Categoría: 2ª ANDALUZA JUVENIL F.S.",
+      "competicion": "Juvenil 2ª Andaluza",
       "posicion": "-",
       "puntos": "-",
       "resumen_clasificacion": "Sin datos de clasificación aún",
-      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=48666216",
+      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Equipo?cod_primaria=1000123&codequipo=48666216&codtemporada=22",
       "ultimo_partido": {
         "rival": "Sin resultado registrado",
         "resultado": "- : -",
@@ -41,16 +40,15 @@
         "fecha": "-",
         "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
-      },
-      "estado_debug": "OK"
+      }
     },
     {
       "categoria": "Cadete 2ª Andaluza",
-      "competicion": "Categoría: 2ª ANDALUZA CADETE F.S.",
+      "competicion": "Cadete 2ª Andaluza",
       "posicion": "-",
       "puntos": "-",
       "resumen_clasificacion": "Sin datos de clasificación aún",
-      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=2886066",
+      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Equipo?cod_primaria=1000123&codequipo=2886066&codtemporada=22",
       "ultimo_partido": {
         "rival": "Sin resultado registrado",
         "resultado": "- : -",
@@ -61,16 +59,15 @@
         "fecha": "-",
         "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
-      },
-      "estado_debug": "OK"
+      }
     },
     {
       "categoria": "Infantil 2ª Andaluza",
-      "competicion": "Categoría: 2ª ANDALUZA INFANTIL F.S.",
+      "competicion": "Infantil 2ª Andaluza",
       "posicion": "-",
       "puntos": "-",
       "resumen_clasificacion": "Sin datos de clasificación aún",
-      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=277015",
+      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Equipo?cod_primaria=1000123&codequipo=277015&codtemporada=22",
       "ultimo_partido": {
         "rival": "Sin resultado registrado",
         "resultado": "- : -",
@@ -81,16 +78,15 @@
         "fecha": "-",
         "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
-      },
-      "estado_debug": "OK"
+      }
     },
     {
       "categoria": "Alevín 2ª Andaluza",
-      "competicion": "Categoría: 2ª ANDALUZA ALEVIN F.S.",
+      "competicion": "Alevín 2ª Andaluza",
       "posicion": "-",
       "puntos": "-",
       "resumen_clasificacion": "Sin datos de clasificación aún",
-      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=51",
+      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Equipo?cod_primaria=1000123&codequipo=51&codtemporada=22",
       "ultimo_partido": {
         "rival": "Sin resultado registrado",
         "resultado": "- : -",
@@ -101,16 +97,15 @@
         "fecha": "-",
         "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
-      },
-      "estado_debug": "OK"
+      }
     },
     {
       "categoria": "Benjamín 2ª Andaluza",
-      "competicion": "Categoría: 2ª ANDALUZA BENJAMIN F.S.",
+      "competicion": "Benjamín 2ª Andaluza",
       "posicion": "-",
       "puntos": "-",
       "resumen_clasificacion": "Sin datos de clasificación aún",
-      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=52",
+      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Equipo?cod_primaria=1000123&codequipo=52&codtemporada=22",
       "ultimo_partido": {
         "rival": "Sin resultado registrado",
         "resultado": "- : -",
@@ -121,16 +116,15 @@
         "fecha": "-",
         "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
-      },
-      "estado_debug": "OK"
+      }
     },
     {
       "categoria": "Prebenjamín 2ª Andaluza",
-      "competicion": "Categoría: 2ª ANDALUZA PREBENJAMIN F.S.",
+      "competicion": "Prebenjamín 2ª Andaluza",
       "posicion": "-",
       "puntos": "-",
       "resumen_clasificacion": "Sin datos de clasificación aún",
-      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=14340724",
+      "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Equipo?cod_primaria=1000123&codequipo=14340724&codtemporada=22",
       "ultimo_partido": {
         "rival": "Sin resultado registrado",
         "resultado": "- : -",
@@ -141,8 +135,7 @@
         "fecha": "-",
         "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
-      },
-      "estado_debug": "OK"
+      }
     }
   ]
 }
