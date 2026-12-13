@@ -39,12 +39,13 @@
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
     .card-header h2 { margin: 0; font-size: 1.1rem; color: var(--negro); }
     .badge { background: var(--negro); color: var(--amarillo); font-weight: bold; padding: 0.3rem 0.65rem; border-radius: 6px; font-size: 0.85rem; white-space: nowrap; }
-    .competicion { color: #374151; font-weight: 600; font-size: 0.85rem; margin: 0.35rem 0 0.2rem 0; }
-    .balance { color: #6b7280; font-size: 0.8rem; margin: 0 0 0.85rem 0; }
+    .competicion { color: #374151; font-weight: 600; font-size: 0.85rem; margin: 0.45rem 0 0.2rem 0; }
+    .balance { color: #6b7280; font-size: 0.82rem; margin: 0 0 0.85rem 0; }
     .bloque { background: #f9fafb; padding: 0.75rem; border-radius: 6px; margin-top: 0.6rem; font-size: 0.9rem; border-left: 3px solid var(--negro); }
     .marcador { font-weight: bold; color: var(--negro); background: var(--amarillo); padding: 2px 7px; border-radius: 4px; display: inline-block; margin-left: 4px; }
     .link-rfaf { display: inline-block; margin-top: 1rem; font-size: 0.85rem; color: var(--negro); font-weight: 700; text-decoration: none; }
     .link-rfaf:hover { text-decoration: underline; }
+    .error-msg { background: #fee2e2; color: #991b1b; padding: 1rem; margin: 2rem; border-radius: 8px; }
   </style>
 </head>
 <body>
@@ -62,43 +63,48 @@
 
   <script>
     async function cargarDatos() {
-      const res = await fetch('./data/equipos.json?t=' + Date.now());
-      const datos = await res.json();
-
-      document.getElementById('info-general').textContent =
-        `Última actualización: ${datos.ultima_actualizacion} | ${datos.estado_campo}`;
-
       const contenedor = document.getElementById('grid-equipos');
-      contenedor.innerHTML = '';
+      try {
+        const res = await fetch('./data/equipos.json?v=' + Date.now());
+        if (!res.ok) throw new Error('No se pudo leer data/equipos.json (HTTP ' + res.status + ')');
+        const datos = await res.json();
 
-      datos.equipos.forEach(eq => {
-        const partidoAnterior = eq.ultimo_partido.local
-          ? `C.D. Sorbas vs ${eq.ultimo_partido.rival}`
-          : `${eq.ultimo_partido.rival} vs C.D. Sorbas`;
+        document.getElementById('info-general').textContent =
+          `Última actualización: ${datos.ultima_actualizacion} | ${datos.estado_campo}`;
 
-        contenedor.innerHTML += `
-          <article class="card">
-            <div>
-              <div class="card-header">
-                <h2>${eq.categoria}</h2>
-                <span class="badge">${eq.posicion} · ${eq.puntos} pts</span>
+        contenedor.innerHTML = '';
+
+        datos.equipos.forEach(eq => {
+          const partidoAnterior = eq.ultimo_partido.local
+            ? `C.D. Sorbas vs ${eq.ultimo_partido.rival}`
+            : `${eq.ultimo_partido.rival} vs C.D. Sorbas`;
+
+          contenedor.innerHTML += `
+            <article class="card">
+              <div>
+                <div class="card-header">
+                  <h2>${eq.categoria}</h2>
+                  <span class="badge">${eq.posicion} · ${eq.puntos} pts</span>
+                </div>
+                <p class="competicion">🏆 ${eq.competicion}</p>
+                <p class="balance">${eq.resumen_clasificacion || ''}</p>
+                <div class="bloque">
+                  <strong>Último resultado:</strong><br>
+                  ${partidoAnterior} <span class="marcador">${eq.ultimo_partido.resultado}</span>
+                </div>
+                <div class="bloque">
+                  <strong>Próximo partido:</strong><br>
+                  vs ${eq.proximo_partido.rival}<br>
+                  <small>${eq.proximo_partido.fecha} · ${eq.proximo_partido.hora}</small>
+                </div>
               </div>
-              <p class="competicion">🏆 ${eq.competicion}</p>
-              <p class="balance">${eq.resumen_clasificacion || ''}</p>
-              <div class="bloque">
-                <strong>Último resultado:</strong><br>
-                ${partidoAnterior} <span class="marcador">${eq.ultimo_partido.resultado}</span>
-              </div>
-              <div class="bloque">
-                <strong>Próximo partido:</strong><br>
-                vs ${eq.proximo_partido.rival}<br>
-                <small>${eq.proximo_partido.fecha} · ${eq.proximo_partido.hora}</small>
-              </div>
-            </div>
-            <a class="link-rfaf" href="${eq.url_rfaf}" target="_blank">Ver competición oficial en RFAF →</a>
-          </article>
-        `;
-      });
+              <a class="link-rfaf" href="${eq.url_rfaf}" target="_blank">Ver clasificación y partidos en RFAF →</a>
+            </article>
+          `;
+        });
+      } catch (err) {
+        contenedor.innerHTML = `<div class="error-msg">Error cargando los datos: ${err.message}</div>`;
+      }
     }
     cargarDatos();
   </script>
