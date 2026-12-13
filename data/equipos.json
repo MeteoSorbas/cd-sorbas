@@ -1,7 +1,7 @@
 {
   "club": "C.D. SORBAS",
   "escudo": "https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png",
-  "ultima_actualizacion": "13/12/2026 13:20",
+  "ultima_actualizacion": "13/12/2026 13:25",
   "estado_campo": "Sincronizado con RFAF (Temporada 2026-2027)",
   "equipos": [
     {
@@ -9,17 +9,17 @@
       "competicion": "1ª Andaluza Juvenil F.S. · Grupo 2",
       "posicion": "4º",
       "puntos": 16,
-      "resumen_clasificacion": "Temporada 2026-2027 · Grupo 2",
+      "resumen_clasificacion": "PJ: 10 | G: 3 · E: 1 · P: 1",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=277016&codgrupo=48465918",
       "ultimo_partido": {
-        "rival": "Ver en ficha RFAF",
+        "rival": "Consultar en RFAF",
         "resultado": "- : -",
         "local": true
       },
       "proximo_partido": {
-        "rival": "10",
-        "fecha": "Próxima jornada",
-        "hora": "Por confirmar",
+        "rival": "Consultar calendario",
+        "fecha": "-",
+        "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
       }
     },
@@ -28,17 +28,17 @@
       "competicion": "2ª Andaluza Juvenil FS Primera Fase (Almería) · Grupo Dos",
       "posicion": "5º",
       "puntos": 10,
-      "resumen_clasificacion": "Temporada 2026-2027 · Grupo Dos",
+      "resumen_clasificacion": "PJ: 8 | G: 1 · E: 0 · P: 3",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=48666216&codgrupo=50643777",
       "ultimo_partido": {
-        "rival": "Ver en ficha RFAF",
+        "rival": "Consultar en RFAF",
         "resultado": "- : -",
         "local": true
       },
       "proximo_partido": {
-        "rival": "8",
-        "fecha": "Próxima jornada",
-        "hora": "Por confirmar",
+        "rival": "Consultar calendario",
+        "fecha": "-",
+        "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
       }
     },
@@ -47,17 +47,17 @@
       "competicion": "2ª Andaluza Cadete FS. Primera Fase (Almería) · Grupo Dos",
       "posicion": "3º",
       "puntos": 18,
-      "resumen_clasificacion": "Temporada 2026-2027 · Grupo Dos",
+      "resumen_clasificacion": "PJ: 8 | G: 3 · E: 0 · P: 0",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=2886066&codgrupo=50519186",
       "ultimo_partido": {
-        "rival": "Ver en ficha RFAF",
+        "rival": "Consultar en RFAF",
         "resultado": "- : -",
         "local": true
       },
       "proximo_partido": {
-        "rival": "8",
-        "fecha": "Próxima jornada",
-        "hora": "Por confirmar",
+        "rival": "Consultar calendario",
+        "fecha": "-",
+        "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
       }
     },
@@ -66,17 +66,17 @@
       "competicion": "2ª Andaluza Infantil FS. Primera Fase (Almería) · Grupo Dos",
       "posicion": "3º",
       "puntos": 16,
-      "resumen_clasificacion": "Temporada 2026-2027 · Grupo Dos",
+      "resumen_clasificacion": "PJ: 8 | G: 2 · E: 1 · P: 1",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=277015&codgrupo=50571107",
       "ultimo_partido": {
-        "rival": "Ver en ficha RFAF",
+        "rival": "Consultar en RFAF",
         "resultado": "- : -",
         "local": true
       },
       "proximo_partido": {
-        "rival": "8",
-        "fecha": "Próxima jornada",
-        "hora": "Por confirmar",
+        "rival": "Consultar calendario",
+        "fecha": "-",
+        "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
       }
     },
@@ -85,17 +85,17 @@
       "competicion": "2ª Andaluza Alevín FS. Segunda Fase (Almería) · Liga Plata. Grupo 2",
       "posicion": "3º",
       "puntos": 3,
-      "resumen_clasificacion": "Temporada 2026-2027 · Liga Plata. Grupo 2",
+      "resumen_clasificacion": "PJ: 2 | G: 0 · E: 0 · P: 1",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=51&codgrupo=51247865",
       "ultimo_partido": {
-        "rival": "Ver en ficha RFAF",
+        "rival": "Consultar en RFAF",
         "resultado": "- : -",
         "local": true
       },
       "proximo_partido": {
-        "rival": "2",
-        "fecha": "Próxima jornada",
-        "hora": "Por confirmar",
+        "rival": "Consultar calendario",
+        "fecha": "-",
+        "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
       }
     },
@@ -104,17 +104,17 @@
       "competicion": "2ª Andaluza Benjamín FS Primera Fase (Almería) · Grupo Dos",
       "posicion": "3º",
       "puntos": 7,
-      "resumen_clasificacion": "Temporada 2026-2027 · Grupo Dos",
+      "resumen_clasificacion": "PJ: 6 | G: 1 · E: 1 · P: 1",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=52&codgrupo=50538186",
       "ultimo_partido": {
-        "rival": "Ver en ficha RFAF",
+        "rival": "Consultar en RFAF",
         "resultado": "- : -",
         "local": true
       },
       "proximo_partido": {
-        "rival": "6",
-        "fecha": "Próxima jornada",
-        "hora": "Por confirmar",
+        "rival": "Consultar calendario",
+        "fecha": "-",
+        "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
       }
     },
@@ -123,17 +123,17 @@
       "competicion": "2ª Andaluza Prebenjamín FS Primera Fase (Almería) · Grupo Dos",
       "posicion": "10º",
       "puntos": 1,
-      "resumen_clasificacion": "Temporada 2026-2027 · Grupo Dos",
+      "resumen_clasificacion": "PJ: 9 | G: 0 · E: 1 · P: 3",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=14340724&codgrupo=50642664",
       "ultimo_partido": {
-        "rival": "Ver en ficha RFAF",
+        "rival": "Consultar en RFAF",
         "resultado": "- : -",
         "local": true
       },
       "proximo_partido": {
-        "rival": "9",
-        "fecha": "Próxima jornada",
-        "hora": "Por confirmar",
+        "rival": "Consultar calendario",
+        "fecha": "-",
+        "hora": "-",
         "lugar": "Pabellón Municipal de Sorbas"
       }
     }
