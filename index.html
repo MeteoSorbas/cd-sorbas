@@ -7,12 +7,24 @@
   <style>
     :root {
       --amarillo: #facc15;
+      --amarillo-suave: #fef9c3;
       --negro: #111827;
       --fondo: #f3f4f6;
       --blanco: #ffffff;
+      --borde: #e5e7eb;
       --texto: #1f2937;
+      --gris-texto: #6b7280;
     }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--fondo); color: var(--texto); margin: 0; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      margin: 0;
+    }
+
     header {
       background: var(--negro);
       color: var(--blanco);
@@ -22,35 +34,260 @@
       align-items: center;
       gap: 1.2rem;
     }
-    header img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 50%; padding: 4px; }
-    header h1 { margin: 0 0 0.25rem 0; font-size: 1.55rem; color: var(--amarillo); }
-    header p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; padding: 2rem; max-width: 1200px; margin: auto; }
-    .card {
+
+    header img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 4px;
+    }
+
+    header h1 {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.5rem;
+      color: var(--amarillo);
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .panel-contenedor {
       background: var(--blanco);
       border-radius: 10px;
-      padding: 1.25rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      border-top: 5px solid var(--amarillo);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      border-top: 4px solid var(--amarillo);
     }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
-    .card-header h2 { margin: 0; font-size: 1.1rem; color: var(--negro); }
-    .badge { background: var(--negro); color: var(--amarillo); font-weight: bold; padding: 0.3rem 0.65rem; border-radius: 6px; font-size: 0.85rem; white-space: nowrap; }
-    .competicion { color: #374151; font-weight: 600; font-size: 0.85rem; margin: 0.45rem 0 0.2rem 0; }
-    .balance { color: #6b7280; font-size: 0.82rem; margin: 0 0 0.85rem 0; }
-    .bloque { background: #f9fafb; padding: 0.75rem; border-radius: 6px; margin-top: 0.6rem; font-size: 0.9rem; border-left: 3px solid var(--negro); }
-    .marcador { font-weight: bold; color: var(--negro); background: var(--amarillo); padding: 2px 7px; border-radius: 4px; display: inline-block; margin-left: 4px; }
-    .link-rfaf { display: inline-block; margin-top: 1rem; font-size: 0.85rem; color: var(--negro); font-weight: 700; text-decoration: none; }
-    .link-rfaf:hover { text-decoration: underline; }
-    .error-msg { background: #fee2e2; color: #991b1b; padding: 1rem; margin: 2rem; border-radius: 8px; }
+
+    .panel-top {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--borde);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .panel-top h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--negro);
+    }
+
+    .ayuda-clic {
+      font-size: 0.85rem;
+      color: var(--gris-texto);
+    }
+
+    .tabla-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background: #f9fafb;
+      border-bottom: 2px solid var(--borde);
+    }
+
+    th {
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      color: var(--negro);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--borde);
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background-color: var(--amarillo-suave);
+    }
+
+    .equipo-nombre {
+      font-weight: 700;
+      color: var(--negro);
+      display: block;
+    }
+
+    .equipo-sub {
+      font-size: 0.8rem;
+      color: var(--gris-texto);
+    }
+
+    .badge-pos {
+      display: inline-block;
+      background: var(--negro);
+      color: var(--amarillo);
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .pts-num {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--negro);
+    }
+
+    .marcador {
+      font-weight: 700;
+      background: var(--amarillo);
+      color: var(--negro);
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .btn-ver {
+      background: transparent;
+      border: 1px solid var(--negro);
+      color: var(--negro);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover .btn-ver {
+      background: var(--negro);
+      color: var(--amarillo);
+    }
+
+    /* VISTA DETALLE DEL EQUIPO */
+    #vista-detalle {
+      display: none;
+    }
+
+    .detalle-header {
+      background: var(--negro);
+      color: var(--blanco);
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .detalle-header h2 {
+      margin: 0 0 0.3rem 0;
+      color: var(--amarillo);
+      font-size: 1.4rem;
+    }
+
+    .detalle-header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .btn-volver {
+      background: var(--amarillo);
+      color: var(--negro);
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .detalle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      padding: 1.5rem;
+    }
+
+    .detalle-caja {
+      background: #f9fafb;
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--amarillo);
+      border-radius: 8px;
+      padding: 1.1rem;
+    }
+
+    .detalle-caja h3 {
+      margin: 0 0 0.65rem 0;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: var(--gris-texto);
+      letter-spacing: 0.03em;
+    }
+
+    .dato-grande {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--negro);
+      margin-bottom: 0.3rem;
+    }
+
+    .detalle-footer {
+      padding: 1.25rem 1.5rem;
+      background: #f9fafb;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-rfaf {
+      background: var(--negro);
+      color: var(--amarillo);
+      text-decoration: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+
+    .error-msg {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 1rem;
+      margin: 1rem;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <img src="https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png" alt="Escudo CD Sorbas">
+    <img src="https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png" alt="Escudo C.D. Sorbas">
     <div>
       <h1>C.D. SORBAS — Centro de Datos</h1>
       <p id="info-general">Cargando información oficial de la RFAF...</p>
@@ -58,54 +295,151 @@
   </header>
 
   <main>
-    <div id="grid-equipos" class="grid"></div>
+    <!-- VISTA 1: TABLA GENERAL DE EQUIPOS -->
+    <section id="vista-tabla" class="panel-contenedor">
+      <div class="panel-top">
+        <h2>Equipos en Competición (Temporada 2026-2027)</h2>
+        <span class="ayuda-clic">Haz clic en cualquier equipo para ver su ficha completa</span>
+      </div>
+
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Equipo</th>
+              <th>Competición / Grupo</th>
+              <th>Pos.</th>
+              <th>Pts</th>
+              <th>Último resultado</th>
+              <th>Próximo encuentro</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla">
+            <tr>
+              <td colspan="7">Cargando datos de los equipos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISTA 2: DETALLE AL HACER CLIC EN UN EQUIPO -->
+    <section id="vista-detalle" class="panel-contenedor">
+      <div class="detalle-header">
+        <div>
+          <h2 id="det-categoria">Categoría</h2>
+          <p id="det-competicion">Competición y grupo</p>
+        </div>
+        <button class="btn-volver" onclick="volverATabla()">← Volver a todos los equipos</button>
+      </div>
+
+      <div class="detalle-grid">
+        <div class="detalle-caja">
+          <h3>Clasificación Actual</h3>
+          <div class="dato-grande" id="det-posicion">-</div>
+          <div id="det-balance">Cargando balance...</div>
+        </div>
+
+        <div class="detalle-caja">
+          <h3>Último Resultado</h3>
+          <div id="det-ultimo-partido" style="font-weight:600; margin-bottom:0.4rem;">-</div>
+          <div id="det-ultimo-marcador"></div>
+        </div>
+
+        <div class="detalle-caja">
+          <h3>Próximo Partido</h3>
+          <div id="det-proximo-rival" style="font-weight:700; font-size:1.05rem; margin-bottom:0.35rem;">-</div>
+          <div id="det-proximo-info" style="font-size:0.9rem; color:#4b5563;">-</div>
+        </div>
+      </div>
+
+      <div class="detalle-footer">
+        <span style="font-size:0.85rem; color:#6b7280;">Fuente oficial: Real Federación Andaluza de Fútbol (RFAF)</span>
+        <a id="det-link-rfaf" class="btn-rfaf" href="#" target="_blank">Abrir ficha oficial en la RFAF ↗</a>
+      </div>
+    </section>
   </main>
 
   <script>
+    let listaEquipos = [];
+
     async function cargarDatos() {
-      const contenedor = document.getElementById('grid-equipos');
+      const tbody = document.getElementById('cuerpo-tabla');
       try {
         const res = await fetch('./data/equipos.json?v=' + Date.now());
-        if (!res.ok) throw new Error('No se pudo leer data/equipos.json (HTTP ' + res.status + ')');
+        if (!res.ok) throw new Error('No se pudo cargar data/equipos.json');
         const datos = await res.json();
 
         document.getElementById('info-general').textContent =
           `Última actualización: ${datos.ultima_actualizacion} | ${datos.estado_campo}`;
 
-        contenedor.innerHTML = '';
+        listaEquipos = datos.equipos || [];
+        tbody.innerHTML = '';
 
-        datos.equipos.forEach(eq => {
-          const partidoAnterior = eq.ultimo_partido.local
-            ? `C.D. Sorbas vs ${eq.ultimo_partido.rival}`
-            : `${eq.ultimo_partido.rival} vs C.D. Sorbas`;
+        listaEquipos.forEach((eq, index) => {
+          const ultimoTexto = eq.ultimo_partido.resultado !== '- : -'
+            ? `${eq.ultimo_partido.local ? 'vs ' + eq.ultimo_partido.rival : 'en ' + eq.ultimo_partido.rival} <span class="marcador">${eq.ultimo_partido.resultado}</span>`
+            : `<span style="color:#6b7280;">Sin marcador</span>`;
 
-          contenedor.innerHTML += `
-            <article class="card">
-              <div>
-                <div class="card-header">
-                  <h2>${eq.categoria}</h2>
-                  <span class="badge">${eq.posicion} · ${eq.puntos} pts</span>
-                </div>
-                <p class="competicion">🏆 ${eq.competicion}</p>
-                <p class="balance">${eq.resumen_clasificacion || ''}</p>
-                <div class="bloque">
-                  <strong>Último resultado:</strong><br>
-                  ${partidoAnterior} <span class="marcador">${eq.ultimo_partido.resultado}</span>
-                </div>
-                <div class="bloque">
-                  <strong>Próximo partido:</strong><br>
-                  vs ${eq.proximo_partido.rival}<br>
-                  <small>${eq.proximo_partido.fecha} · ${eq.proximo_partido.hora}</small>
-                </div>
-              </div>
-              <a class="link-rfaf" href="${eq.url_rfaf}" target="_blank">Ver clasificación y partidos en RFAF →</a>
-            </article>
+          const proximoTexto = eq.proximo_partido.rival && eq.proximo_partido.rival !== 'Por definir'
+            ? `vs ${eq.proximo_partido.rival} <br><small style="color:#6b7280;">${eq.proximo_partido.fecha}</small>`
+            : `<span style="color:#6b7280;">Por definir</span>`;
+
+          const fila = document.createElement('tr');
+          fila.onclick = () => abrirDetalle(index);
+          fila.innerHTML = `
+            <td>
+              <span class="equipo-nombre">${eq.categoria}</span>
+              <span class="equipo-sub">C.D. Sorbas</span>
+            </td>
+            <td>${eq.competicion}</td>
+            <td><span class="badge-pos">${eq.posicion}</span></td>
+            <td><span class="pts-num">${eq.puntos}</span></td>
+            <td>${ultimoTexto}</td>
+            <td>${proximoTexto}</td>
+            <td><button class="btn-ver">Ver ficha →</button></td>
           `;
+          tbody.appendChild(fila);
         });
       } catch (err) {
-        contenedor.innerHTML = `<div class="error-msg">Error cargando los datos: ${err.message}</div>`;
+        tbody.innerHTML = `<tr><td colspan="7"><div class="error-msg">Error: ${err.message}</div></td></tr>`;
       }
     }
+
+    function abrirDetalle(index) {
+      const eq = listaEquipos[index];
+      if (!eq) return;
+
+      document.getElementById('det-categoria').textContent = eq.categoria;
+      document.getElementById('det-competicion').textContent = eq.competicion;
+      document.getElementById('det-posicion').textContent = `${eq.posicion} · ${eq.puntos} puntos`;
+      document.getElementById('det-balance').textContent = eq.resumen_clasificacion || 'Temporada 2026-2027';
+
+      const partidoAnterior = eq.ultimo_partido.local
+        ? `C.D. Sorbas (Local) vs ${eq.ultimo_partido.rival}`
+        : `${eq.ultimo_partido.rival} vs C.D. Sorbas (Visitante)`;
+
+      document.getElementById('det-ultimo-partido').textContent = partidoAnterior;
+      document.getElementById('det-ultimo-marcador').innerHTML =
+        `<span class="marcador" style="font-size:1.1rem;">${eq.ultimo_partido.resultado}</span>`;
+
+      document.getElementById('det-proximo-rival').textContent = `vs ${eq.proximo_partido.rival}`;
+      document.getElementById('det-proximo-info').textContent =
+        `${eq.proximo_partido.fecha} · ${eq.proximo_partido.hora} (${eq.proximo_partido.lugar})`;
+
+      document.getElementById('det-link-rfaf').href = eq.url_rfaf;
+
+      document.getElementById('vista-tabla').style.display = 'none';
+      document.getElementById('vista-detalle').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function volverATabla() {
+      document.getElementById('vista-detalle').style.display = 'none';
+      document.getElementById('vista-tabla').style.display = 'block';
+    }
+
     cargarDatos();
   </script>
 </body>
