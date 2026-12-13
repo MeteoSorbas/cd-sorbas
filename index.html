@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Datos - CD Sorbas</title>
+  <style>
+    :root { --rojo: #c8102e; --fondo: #f4f6f8; --blanco: #ffffff; --texto: #1e293b; }
+    body { font-family: system-ui, sans-serif; background: var(--fondo); color: var(--texto); margin: 0; }
+    header { background: var(--rojo); color: var(--blanco); padding: 1.5rem 2rem; }
+    header h1 { margin: 0 0 0.3rem 0; font-size: 1.6rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; padding: 2rem; max-width: 1100px; margin: auto; }
+    .card { background: var(--blanco); border-radius: 10px; padding: 1.25rem; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-top: 4px solid var(--rojo); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; }
+    .card-header h2 { margin: 0; font-size: 1.2rem; }
+    .badge { background: #fee2e2; color: var(--rojo); font-weight: bold; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.9rem; }
+    .competicion { color: #64748b; font-size: 0.85rem; margin: 0.3rem 0 1rem 0; }
+    .bloque { background: #f8fafc; padding: 0.75rem; border-radius: 6px; margin-top: 0.75rem; font-size: 0.95rem; }
+    .marcador { font-weight: bold; color: var(--rojo); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CD Sorbas — Centro de Datos</h1>
+    <p id="info-general">Cargando datos del club...</p>
+  </header>
+
+  <main>
+    <div id="grid-equipos" class="grid"></div>
+  </main>
+
+  <script>
+    async function cargarDatos() {
+      const res = await fetch('./data/equipos.json');
+      const datos = await res.json();
+
+      document.getElementById('info-general').textContent =
+        `Actualizado: ${datos.ultima_actualizacion} | ${datos.estado_campo}`;
+
+      const contenedor = document.getElementById('grid-equipos');
+      datos.equipos.forEach(eq => {
+        const partidoAnterior = eq.ultimo_partido.local
+          ? `CD Sorbas vs ${eq.ultimo_partido.rival}`
+          : `${eq.ultimo_partido.rival} vs CD Sorbas`;
+
+        contenedor.innerHTML += `
+          <article class="card">
+            <div class="card-header">
+              <h2>${eq.categoria}</h2>
+              <span class="badge">${eq.posicion} (${eq.puntos} pts)</span>
+            </div>
+            <p class="competicion">${eq.competicion}</p>
+            <div class="bloque">
+              <strong>Último resultado:</strong><br>
+              ${partidoAnterior} → <span class="marcador">${eq.ultimo_partido.resultado}</span>
+            </div>
+            <div class="bloque">
+              <strong>Próxima jornada:</strong><br>
+              vs ${eq.proximo_partido.rival}<br>
+              <small>${eq.proximo_partido.fecha} · ${eq.proximo_partido.hora} (${eq.proximo_partido.lugar})</small>
+            </div>
+          </article>
+        `;
+      });
+    }
+    cargarDatos();
+  </script>
+</body>
+</html>
