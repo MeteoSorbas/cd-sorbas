@@ -29,7 +29,6 @@ opener.addheaders = [
 ]
 
 def obtener_soup(url):
-    # Intento 1: Conexión directa a RFAF
     try:
         with opener.open(url, timeout=15) as response:
             html = response.read().decode("iso-8859-15", errors="ignore")
@@ -38,62 +37,89 @@ def obtener_soup(url):
     except Exception:
         pass
 
-    # Intento 2: Respaldo por proxy web si RFAF bloquea la IP de GitHub
     proxy_url = "https://api.allorigins.win/raw?url=" + urllib.parse.quote(url, safe="")
     req = urllib.request.Request(proxy_url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=25) as response:
         html = response.read().decode("utf-8", errors="ignore")
         return BeautifulSoup(html, "html.parser")
 
-def extraer_partidos_grupo(url_grupo):
+def buscar_partidos_en_soup(soup):
     ultimo = None
     proximo = None
-    try:
-        soup_g = obtener_soup(url_grupo)
-        for tr in soup_g.find_all("tr"):
-            texto = tr.get_text(" ", strip=True).upper()
-            if "SORBAS" not in texto:
-                continue
+    for tr in soup.find_all("tr"):
+        texto = tr.get_text(" ", strip=True).upper()
+        if "SORBAS" not in texto:
+            continue
 
-            celdas = [c.get_text(" ", strip=True) for c in tr.find_all("td") if c.get_text(" ", strip=True)]
-            if len(celdas) < 3:
-                continue
-
-            # Buscar marcador numérico tipo "4 - 2"
-            idx_marcador = -1
-            for i, c in enumerate(celdas):
-                if re.match(r"^\d+\s*-\s*\d+$", c):
-                    idx_marcador = i
-                    break
-
-            if idx_marcador >= 1 and idx_marcador + 1 < len(celdas):
-                local = celdas[idx_marcador - 1]
-                marcador = celdas[idx_marcador]
-                visitante = celdas[idx_marcador + 1]
-                if "SORBAS" in local.upper() or "SORBAS" in visitante.upper():
+        celdas = [c.get_text(" ", strip=True) for c in tr.find_all("td") if c.get_text(" ", strip=True)]
+        # Buscar celda que sea un marcador real tipo "4 - 2" o "4-2"
+        for i, c in enumerate(celdas):
+            if re.match(r"^\d+\s*-\s*\d+$", c) and i >= 1 and i + 1 < len(celdas):
+                local = celdas[i - 1]
+                visitante = celdas[i + 1]
+                if ("SORBAS" in local.upper() or "SORBAS" in visitante.upper()) and not local.isdigit() and not visitante.isdigit():
                     es_local = "SORBAS" in local.upper()
                     rival = visitante if es_local else local
-                    ultimo = {
+                    ultimo = {"rival": rival, "resultado": c, "local": es_local}
+                    break
+            elif re.match(r"^\d{2}:\d{2}$", c) and i >= 1 and i + 1 < len(celdas):
+                local = celdas[i - 1]
+                visitante = celdas[i + 1]
+                if ("SORBAS" in local.upper() or "SORBAS" in visitante.upper()) and not local.isdigit() and not visitante.isdigit():
+                    es_local = "SORBAS" in local.upper()
+                    rival = visitante if es_local else local
+                    fecha = next((x for x in celdas if re.search(r"\d{2}/\d{2}/\d{2,4}", x)), "Próxima jornada")
+                    proximo = {
                         "rival": rival,
-                        "resultado": marcador,
-                        "local": es_local
+                        "fecha": fecha,
+                        "hora": c,
+                        "lugar": "Pabellón Municipal de Sorbas" if es_local else "Visitante"
                     }
-            else:
-                for i in range(len(celdas) - 2):
-                    if "SORBAS" in celdas[i].upper() or "SORBAS" in celdas[i + 2].upper():
-                        es_local = "SORBAS" in celdas[i].upper()
-                        rival = celdas[i + 2] if es_local else celdas[i]
-                        proximo = {
-                            "rival": rival,
-                            "fecha": celdas[0] if re.search(r"\d{2}/\d{2}", celdas[0]) else "Próxima jornada",
-                            "hora": celdas[i + 1] if ":" in celdas[i + 1] else "Por confirmar",
-                            "lugar": "Pabellón Municipal de Sorbas" if es_local else "Visitante"
-                        }
-                        break
-    except Exception as e:
-        print(f"Error leyendo grupo {url_grupo}: {e}")
-
+                    break
     return ultimo, proximo
+
+def analizar_grupo(url_grupo, grupo_nombre):
+    balance = f"Temporada 2026-2027 · {grupo_nombre}" if grupo_nombre else "Temporada 2026-2027"
+    ultimo = {"rival": "Consultar en RFAF", "resultado": "- : -", "local": True}
+    proximo = {"rival": "Consultar calendario", "fecha": "-", "hora": "-", "lugar": "Pabellón Municipal de Sorbas"}
+
+    try:
+        soup_g = obtener_soup(url_grupo)
+
+        # 1. Extraer PJ, PG, PE, PP de la fila de clasificación del CD Sorbas
+        for tr in soup_g.find_all("tr"):
+            if "SORBAS" in tr.get_text(" ", strip=True).upper():
+                celdas = [c.get_text(strip=True) for c in tr.find_all("td") if c.get_text(strip=True)]
+                nums = [c for c in celdas if c.isdigit()]
+                # En clasificación RFAF: [Pos, Pts, PJ, PG, PE, PP, GF, GC]
+                if len(nums) >= 6:
+                    balance = f"PJ: {nums[2]} | G: {nums[3]} · E: {nums[4]} · P: {nums[5]}"
+                    break
+
+        # 2. Buscar partidos directamente en la ficha del grupo
+        u, p = buscar_partidos_en_soup(soup_g)
+        if u:
+            ultimo = u
+        if p:
+            proximo = p
+
+        # 3. Si faltan partidos, seguir enlace a NFG_CmpJornada dentro de la página del grupo
+        if ultimo["resultado"] == "- : -":
+            for a in soup_g.find_all("a", href=True):
+                if "NFG_CmpJornada" in a["href"] or "NFG_VisCalendario" in a["href"]:
+                    url_j = urljoin("https://www.rfaf.es", a["href"])
+                    soup_j = obtener_soup(url_j)
+                    uj, pj = buscar_partidos_en_soup(soup_j)
+                    if uj:
+                        ultimo = uj
+                    if pj:
+                        proximo = pj
+                    break
+
+    except Exception as e:
+        print(f"Error analizando grupo {url_grupo}: {e}")
+
+    return balance, ultimo, proximo
 
 def leer_datos_equipo(eq):
     codeq = eq["codigo_equipo"]
@@ -104,13 +130,12 @@ def leer_datos_equipo(eq):
     posicion = "-"
     puntos = "-"
     url_ficha_grupo = url_comp
-    ultimo_partido = {"rival": "Ver en ficha RFAF", "resultado": "- : -", "local": True}
-    proximo_partido = {"rival": "Ver calendario", "fecha": "-", "hora": "-", "lugar": "Pabellón Municipal de Sorbas"}
+    balance = "Temporada 2026-2027"
+    ultimo_partido = {"rival": "Consultar en RFAF", "resultado": "- : -", "local": True}
+    proximo_partido = {"rival": "Consultar calendario", "fecha": "-", "hora": "-", "lugar": "Pabellón Municipal de Sorbas"}
 
     try:
         soup_comp = obtener_soup(url_comp)
-
-        # La primera tabla corresponde a la temporada actual (2026-2027)
         primera_tabla = soup_comp.find("table")
         if primera_tabla:
             filas = primera_tabla.find_all("tr")
@@ -129,11 +154,7 @@ def leer_datos_equipo(eq):
                         enlace_grupo = tds[5].find("a", href=True)
                         if enlace_grupo:
                             url_ficha_grupo = urljoin("https://www.rfaf.es", enlace_grupo["href"])
-                            ult, prox = extraer_partidos_grupo(url_ficha_grupo)
-                            if ult:
-                                ultimo_partido = ult
-                            if prox:
-                                proximo_partido = prox
+                            balance, ultimo_partido, proximo_partido = analizar_grupo(url_ficha_grupo, grupo_nombre)
                     break
 
     except Exception as e:
@@ -146,7 +167,7 @@ def leer_datos_equipo(eq):
         "competicion": comp_completa,
         "posicion": posicion,
         "puntos": puntos,
-        "resumen_clasificacion": f"Temporada 2026-2027 · {grupo_nombre}" if grupo_nombre else "Temporada 2026-2027",
+        "resumen_clasificacion": balance,
         "url_rfaf": url_ficha_grupo,
         "ultimo_partido": ultimo_partido,
         "proximo_partido": proximo_partido
