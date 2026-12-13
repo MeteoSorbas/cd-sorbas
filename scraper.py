@@ -32,7 +32,7 @@ def obtener_soup(url):
     try:
         with opener.open(url, timeout=15) as response:
             html = response.read().decode("iso-8859-15", errors="ignore")
-            if "SORBAS" in html.upper() or "COMPETICI" in html.upper() or "JORNADA" in html.upper():
+            if "SORBAS" in html.upper() or "JORNADA" in html.upper() or "COMPETICI" in html.upper():
                 return BeautifulSoup(html, "html.parser")
     except Exception:
         pass
@@ -67,18 +67,23 @@ def extraer_partidos_de_tabla(soup):
                     ultimo = {"rival": rival, "resultado": c, "local": es_local}
                     break
 
-        # 2. Buscar partido pendiente (tiene hora HH:MM o fecha DD/MM sin marcador)
+        # 2. Buscar partido pendiente (sin marcador numérico)
         if not proximo:
-            for i in range(len(celdas) - 1):
+            for i in range(len(celdas)):
                 if "SORBAS" in celdas[i].upper() and not celdas[i].isdigit():
-                    # El rival suele estar 1 o 2 celdas más adelante, o 1 o 2 celdas antes
-                    candidatos_rival = [celdas[j] for j in range(len(celdas)) if j != i and not celdas[j].isdigit() and not re.match(r"^[\d:/\-\s]+$", celdas[j]) and len(celdas[j]) > 2]
+                    candidatos_rival = [
+                        celdas[j] for j in range(len(celdas))
+                        if j != i and not celdas[j].isdigit()
+                        and not re.match(r"^[\d:/\-\s]+$", celdas[j])
+                        and "ANDALUZA" not in celdas[j].upper()
+                        and "GRUPO" not in celdas[j].upper()
+                        and len(celdas[j]) > 2
+                    ]
                     if candidatos_rival:
                         rival = candidatos_rival[0]
                         es_local = i < celdas.index(rival)
                         fecha = next((x for x in celdas if re.search(r"\d{2}/\d{2}", x)), "Próxima jornada")
                         hora = next((x for x in celdas if re.match(r"^\d{2}:\d{2}$", x)), "Por confirmar")
-                        # Evitar confundir el último partido ya jugado con el próximo
                         if not ultimo or ultimo["rival"] != rival:
                             proximo = {
                                 "rival": rival,
@@ -90,13 +95,13 @@ def extraer_partidos_de_tabla(soup):
 
     return ultimo, proximo
 
-def consultar_grupo_y_jornada(codgrupo, grupo_nombre):
+def consultar_grupo_y_jornada(codcomp, codgrupo, grupo_nombre):
     balance = f"Temporada 2026-2027 · {grupo_nombre}" if grupo_nombre else "Temporada 2026-2027"
     ultimo = {"rival": "Sin partido reciente", "resultado": "- : -", "local": True}
     proximo = {"rival": "Por definir", "fecha": "-", "hora": "-", "lugar": "Pabellón Municipal de Sorbas"}
 
-    # A. Leer clasificación oficial para sacar PJ, PG, PE, PP
-    url_clas = f"{BASE_NPCD}NFG_VisClasificacion?cod_primaria=1000120&codgrupo={codgrupo}"
+    # A. Clasificación oficial
+    url_clas = f"{BASE_NPCD}NFG_VisClasificacion?cod_primaria=1000120&codcompeticion={codcomp}&codgrupo={codgrupo}"
     try:
         soup_clas = obtener_soup(url_clas)
         for tr in soup_clas.find_all("tr"):
@@ -109,8 +114,8 @@ def consultar_grupo_y_jornada(codgrupo, grupo_nombre):
     except Exception:
         pass
 
-    # B. Leer jornada activa y jornada anterior en NFG_CmpJornada
-    url_jor = f"{BASE_NPCD}NFG_CmpJornada?cod_primaria=1000120&codgrupo={codgrupo}"
+    # B. Jornada completa pasando codcompeticion + codgrupo
+    url_jor = f"{BASE_NPCD}NFG_CmpJornada?cod_primaria=1000120&codcompeticion={codcomp}&codgrupo={codgrupo}&cod_agrupacion=1&Sch_Tipo_Juego=3"
     try:
         soup_jor = obtener_soup(url_jor)
         u, p = extraer_partidos_de_tabla(soup_jor)
@@ -119,7 +124,7 @@ def consultar_grupo_y_jornada(codgrupo, grupo_nombre):
         if p:
             proximo = p
 
-        # Si en la jornada actual aún no se ha jugado (solo sale próximo partido), mirar en el selector de jornadas la anterior
+        # Si en la jornada actual no hay resultado jugado, mirar la jornada anterior en el desplegable
         if ultimo["resultado"] == "- : -":
             select_jor = soup_jor.find("select", {"name": re.compile(r"jornada", re.I)})
             if select_jor:
@@ -128,13 +133,13 @@ def consultar_grupo_y_jornada(codgrupo, grupo_nombre):
                 if idx_sel > 0:
                     val_anterior = opciones[idx_sel - 1].get("value")
                     if val_anterior:
-                        url_jor_ant = f"{BASE_NPCD}NFG_CmpJornada?cod_primaria=1000120&codgrupo={codgrupo}&cod_jornada={val_anterior}&jornada={val_anterior}"
+                        url_jor_ant = f"{BASE_NPCD}NFG_CmpJornada?cod_primaria=1000120&codcompeticion={codcomp}&codgrupo={codgrupo}&cod_jornada={val_anterior}&jornada={val_anterior}"
                         soup_ant = obtener_soup(url_jor_ant)
                         u_ant, _ = extraer_partidos_de_tabla(soup_ant)
                         if u_ant:
                             ultimo = u_ant
     except Exception as e:
-        print(f"Error leyendo jornada grupo {codgrupo}: {e}")
+        print(f"Error jornada {codgrupo}: {e}")
 
     return balance, ultimo, proximo
 
@@ -167,14 +172,21 @@ def leer_datos_equipo(eq):
                     puntos = int(pts_txt) if pts_txt.isdigit() else "-"
                     posicion = f"{pos_txt}º" if pos_txt.isdigit() else "-"
 
+                    # Extraer codcompeticion de la celda 0 y codgrupo de la celda 2 o 5
+                    codcomp = ""
+                    enlace_comp = tds[0].find("a", href=True)
+                    if enlace_comp:
+                        qs_c = parse_qs(urlparse(enlace_comp["href"]).query)
+                        codcomp = qs_c.get("codcompeticion", [""])[0]
+
                     if len(tds) >= 6:
                         enlace_grupo = tds[5].find("a", href=True)
                         if enlace_grupo:
                             url_ficha_grupo = urljoin("https://www.rfaf.es", enlace_grupo["href"])
-                            qs = parse_qs(urlparse(url_ficha_grupo).query)
-                            codgrupo = qs.get("codgrupo", [None])[0]
+                            qs_g = parse_qs(urlparse(url_ficha_grupo).query)
+                            codgrupo = qs_g.get("codgrupo", [None])[0]
                             if codgrupo:
-                                balance, ultimo_partido, proximo_partido = consultar_grupo_y_jornada(codgrupo, grupo_nombre)
+                                balance, ultimo_partido, proximo_partido = consultar_grupo_y_jornada(codcomp, codgrupo, grupo_nombre)
                     break
 
     except Exception as e:
