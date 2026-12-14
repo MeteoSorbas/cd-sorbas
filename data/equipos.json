@@ -1,13 +1,13 @@
 {
   "club": "C.D. SORBAS",
   "escudo": "https://www.rfaf.es/pnfg/pimg/Clubes/00100_0002214457_Escudo_color.png",
-  "ultima_actualizacion": "13/12/2026 23:05",
+  "ultima_actualizacion": "14/12/2026 00:27",
   "estado_campo": "Sincronizado con RFAF (Temporada 2026-2027)",
   "equipos": [
     {
       "categoria": "Juvenil 1ª Andaluza",
       "competicion": "1ª Andaluza Juvenil F.S. · Grupo 2",
-      "posicion": "4º",
+      "posicion": "5º",
       "puntos": 16,
       "resumen_clasificacion": "PJ: 5 | G: 3 · E: 1 · P: 1",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=277016&codgrupo=48465918",
@@ -45,8 +45,8 @@
     {
       "categoria": "Cadete 2ª Andaluza",
       "competicion": "2ª Andaluza Cadete FS. Primera Fase (Almería) · Grupo Dos",
-      "posicion": "3º",
-      "puntos": 18,
+      "posicion": "2º",
+      "puntos": 21,
       "resumen_clasificacion": "PJ: 4 | G: 4 · E: 0 · P: 0",
       "url_rfaf": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=2886066&codgrupo=50519186",
       "ultimo_partido": {
